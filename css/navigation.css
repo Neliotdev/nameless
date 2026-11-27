@@ -1,0 +1,12 @@
+/* ==========================================
+   NAVEGACIÓN ENTRE PÁGINAS
+   Los botones del menú ahora son enlaces reales: esto los deja
+   con el mismo aspecto que tenían, para que el diseño no cambie.
+========================================== */
+a.nav-item, a.text-button { text-decoration: none; }
+a.text-button { display: inline-block; }
+
+/* Usuario de la esquina inferior izquierda: solo el username, sin romper el menú */
+.user-mini .avatar { flex: 0 0 38px; }
+.user-mini > div:last-child { flex: 1; min-width: 0; }
+.user-mini strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
