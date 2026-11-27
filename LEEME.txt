@@ -1,30 +1,41 @@
-NAMELESS — PRIMERA ETAPA DE PERFILES: CUENTAS
+NAMELESS — ACTUALIZACIÓN MULTIPÁGINA
 
-Archivos incluidos:
-- app.js: misma lógica del catálogo; solo se completa la URL de Supabase que estaba como marcador.
-- index.html: incorpora la pantalla de acceso y el panel básico de cuenta.
-- auth.js: registro, inicio/cierre de sesión, recuperación de contraseña e inicio con Discord mediante Supabase Auth.
-- auth.css: estilos aislados para acceso y cuenta.
+CONTENIDO
+- index.html: inicio
+- library.html: biblioteca
+- wishlist.html: wishlist
+- friends.html: amigos
+- profile.html: perfil y edición del nombre de usuario
+- settings.html: configuración
+- js/app.js y js/auth.js: lógica
+- css/auth.css: estilos de autenticación/perfil
 
 INSTALACIÓN
-1. Reemplazá app.js e index.html por los incluidos.
-2. Agregá auth.js y auth.css a la raíz del proyecto.
-3. Conservá tu styles.css actual. No lo reemplaces ni lo edites.
-4. Subí los cuatro archivos a GitHub Pages.
+1. Hacé una copia de seguridad del repositorio actual.
+2. Subí/reemplazá los seis HTML y las carpetas js/ y css/ de este paquete en la raíz del repositorio.
+3. Conservá tu styles.css actual en la raíz. No está incluido ni se modifica.
+4. Publicá los cambios en la rama main.
 
-SUPABASE
-1. En Authentication > Sign In / Providers, Email puede seguir habilitado para quienes quieran registrarse con correo.
-2. En el proveedor Discord, pegá el Client ID y Client Secret de tu aplicación de Discord y activalo.
-3. En Authentication > URL Configuration, configurá Site URL como https://neliotdev.github.io/nameless/ y agregá https://neliotdev.github.io/nameless/** a Redirect URLs.
-4. En Discord Developer Portal > OAuth2, agregá como Redirect URI la Callback URL que muestra Supabase para Discord (normalmente https://acttrendpzwvpkmesmcg.supabase.co/auth/v1/callback).
-5. El Client Secret de Discord se guarda solamente en Supabase; nunca en estos archivos ni en GitHub.
+NAVEGACIÓN
+Los botones del menú son enlaces HTML a archivos reales. Atrás/Adelante del navegador y del mouse recorren las páginas.
+Cada página mantiene la misma estructura compartida para conservar el catálogo actual sin reescribir sus funciones.
 
-INICIO CON DISCORD
-- La pantalla de acceso ahora incluye el botón “Continuar con Discord”.
-- El flujo usa Supabase OAuth; Discord devuelve al usuario a la URL de GitHub Pages configurada.
-- No se probó el flujo contra una cuenta real desde este entorno.
+CUENTA
+- El registro por correo pide nombre de usuario.
+- El nombre se guarda en user_metadata.username de Supabase.
+- Se puede editar desde Mi perfil.
+- La esquina muestra solo el nombre de usuario (no correo ni nombre real).
+- Discord usa un redirect explícito a /nameless/index.html.
 
-IMPORTANTE
-- Esta etapa agrega autenticación real, pero todavía NO sincroniza la biblioteca entre dispositivos ni crea perfiles públicos.
-- La biblioteca y la wishlist siguen guardándose como antes en localStorage.
-- No se modifica el diseño ni la lógica del catálogo. styles.css queda intacto.
+IMPORTANTE SOBRE DISCORD
+En Supabase > Authentication > URL Configuration, asegurate de permitir:
+https://neliotdev.github.io/nameless/**
+Y en Authentication > Providers > Discord, verificá que esté habilitado y que el Client ID/Secret sean los de la aplicación Discord.
+El callback que debe figurar en Discord Developer Portal es el que muestra Supabase, actualmente:
+https://acttrendpzwvpkmesmcg.supabase.co/auth/v1/callback
+
+LIMITACIONES ACTUALES
+- El catálogo sigue guardándose en localStorage del navegador, no en la nube.
+- El nombre de usuario se guarda en metadatos de autenticación; todavía no hay validación de unicidad entre usuarios.
+- No se incluye styles.css: se debe conservar el del proyecto actual.
+- No se pudo probar un inicio OAuth real desde este entorno; la configuración de Discord/Supabase debe estar habilitada correctamente.

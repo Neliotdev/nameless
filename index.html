@@ -6,48 +6,47 @@
   <meta name="theme-color" content="#101116">
   <title>Nameless — Biblioteca de juegos</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-<body>
+<body data-current-page="home">
   <div class="app">
     <aside class="sidebar">
-      <a class="brand" href="#" data-page="home">
+      <a class="brand" href="index.html">
         <span class="brand-icon">N</span>
         <span>NAMELESS</span>
       </a>
 
       <div class="side-label">MENÚ PRINCIPAL</div>
       <nav class="nav-menu">
-        <button class="nav-item active" data-page="home">
+        <a class="nav-item" href="index.html" data-page="home">
           <span>⌂</span> Inicio
-        </button>
-        <button class="nav-item" data-page="library">
+        </a>
+        <a class="nav-item" href="library.html" data-page="library">
           <span>▤</span> Mi biblioteca
-        </button>
-        <button class="nav-item" data-page="wishlist">
+        </a>
+        <a class="nav-item" href="wishlist.html" data-page="wishlist">
           <span>♡</span> Wishlist
-        </button>
-        <button class="nav-item" data-page="friends">
+        </a>
+        <a class="nav-item" href="friends.html" data-page="friends">
           <span>♧</span> Amigos
-        </button>
+        </a>
       </nav>
 
       <div class="side-label second-label">PERSONAL</div>
       <nav class="nav-menu">
-        <button class="nav-item" data-page="profile">
+        <a class="nav-item" href="profile.html" data-page="profile">
           <span>◉</span> Mi perfil
-        </button>
-        <button class="nav-item" data-page="settings">
+        </a>
+        <a class="nav-item" href="settings.html" data-page="settings">
           <span>⚙</span> Configuración
-        </button>
+        </a>
       </nav>
 
       <div class="sidebar-bottom">
         <div class="user-mini">
           <div class="avatar" id="sidebarAvatar">N</div>
-          <div>
-            <strong id="sidebarUser">Mi cuenta</strong>
-            <small id="sidebarEmail">Conectado</small>
+          <div class="user-mini-identity">
+            <strong id="sidebarUser">Jugador</strong>
           </div>
         </div>
       </div>
@@ -116,7 +115,7 @@
               <div>
                 <h2>Mi biblioteca</h2>
               </div>
-              <button class="text-button" data-go="library">Ver biblioteca →</button>
+              <a class="text-button" href="library.html">Ver biblioteca →</a>
             </div>
             <div class="game-grid compact-grid" id="homeLibrary"></div>
           </section>
@@ -126,7 +125,7 @@
               <div>
                 <h2>Wishlist</h2>
               </div>
-              <button class="text-button" data-go="wishlist">Ver wishlist →</button>
+              <a class="text-button" href="wishlist.html">Ver wishlist →</a>
             </div>
             <div class="game-grid compact-grid" id="homeWishlist"></div>
           </section>
@@ -200,7 +199,15 @@
             </div>
             <div class="profile-account-details">
               <div><span>Estado</span><strong id="accountStatus">Conectado</strong></div>
-              <div><span>Proveedor</span><strong>Correo electrónico</strong></div>
+              <div><span>Proveedor</span><strong id="accountProvider">—</strong></div>
+            </div>
+            <div class="username-editor">
+              <label for="profileUsername">Nombre de usuario</label>
+              <div class="username-editor-row">
+                <input id="profileUsername" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="TuNombre">
+                <button class="secondary-button" id="saveUsername" type="button">Guardar</button>
+              </div>
+              <p id="usernameFeedback" class="username-feedback" role="status" aria-live="polite">Entre 3 y 20 caracteres: letras, números, punto o guion bajo.</p>
             </div>
             <button class="secondary-button" id="profileSignOut" type="button">Cerrar sesión</button>
           </div>
@@ -265,6 +272,10 @@
       </button>
       <div class="auth-divider"><span>o con correo electrónico</span></div>
       <form id="authForm" class="auth-form">
+        <div class="auth-username-wrap" id="authUsernameWrap" hidden>
+          <label for="authUsername">Nombre de usuario</label>
+          <input id="authUsername" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="TuNombre">
+        </div>
         <label for="authEmail">Correo electrónico</label>
         <input id="authEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required>
         <label for="authPassword">Contraseña</label>
@@ -283,7 +294,7 @@
 
   <div class="toast" id="toast"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
-  <script src="auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
