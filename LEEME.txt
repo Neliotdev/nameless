@@ -1,0 +1,23 @@
+NAMELESS — PRIMERA ETAPA DE PERFILES: CUENTAS
+
+Archivos incluidos:
+- app.js: misma lógica del catálogo; solo se completa la URL de Supabase que estaba como marcador.
+- index.html: incorpora la pantalla de acceso y el panel básico de cuenta.
+- auth.js: registro, inicio/cierre de sesión y recuperación de contraseña con Supabase Auth.
+- auth.css: estilos aislados para acceso y cuenta.
+
+INSTALACIÓN
+1. Reemplazá app.js e index.html por los incluidos.
+2. Agregá auth.js y auth.css a la raíz del proyecto.
+3. Conservá tu styles.css actual. No lo reemplaces ni lo edites.
+4. Subí los cuatro archivos a GitHub Pages.
+
+SUPABASE
+1. En Authentication > Sign In / Providers, habilitá Email.
+2. En Authentication > URL Configuration, configurá Site URL y agregá a Redirect URLs la dirección de tu GitHub Pages. Para pruebas locales, agregá también http://localhost:5500/** (o el puerto que uses).
+3. Si está activada la confirmación de correo, el usuario deberá confirmar su email antes de entrar.
+
+IMPORTANTE
+- Esta etapa agrega autenticación real, pero todavía NO sincroniza la biblioteca entre dispositivos ni crea perfiles públicos.
+- La biblioteca y la wishlist siguen guardándose como antes en localStorage.
+- No se modifica el diseño ni la lógica del catálogo. styles.css queda intacto.
