@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>Nameless — Wishlist</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/navigation.css">
+</head>
+<body data-page="wishlist">
+  <div class="app">
+    <!-- Barra lateral: se dibuja desde js/layout.js -->
+    <aside class="sidebar" data-component="sidebar"></aside>
+
+    <main class="main-content">
+      <!-- Barra superior: se dibuja desde js/layout.js -->
+      <header class="topbar" data-component="topbar"></header>
+
+      <div class="page-container">
+        <section class="page active" id="page-wishlist">
+          <div class="page-title-row">
+            <div>
+              <h1>Wishlist</h1>
+            </div>
+            <button class="add-button" id="wishlistAdd">＋ Añadir juego</button>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="wishlistSearch" placeholder="Buscar en tu wishlist...">
+            <select id="wishlistSort">
+              <option value="manual">Orden personalizado</option>
+              <option value="name">Nombre A-Z</option>
+            </select>
+          </div>
+          <div class="game-grid" id="wishlistGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Asistente para añadir juegos y pantalla de acceso: js/layout.js -->
+  <div class="modal-backdrop" id="addModal" data-component="add-modal"></div>
+  <section class="auth-screen" id="authScreen" aria-label="Acceso a Nameless" data-component="auth-screen"></section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

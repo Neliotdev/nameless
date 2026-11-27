@@ -1,0 +1,26 @@
+/* Navegación multipágina: enlaces con apariencia idéntica a los controles originales. */
+.sidebar a,
+.sidebar a:visited,
+.sidebar a:hover,
+.sidebar a:active,
+a.text-button,
+a.text-button:visited,
+a.text-button:hover,
+a.text-button:active {
+  text-decoration: none;
+}
+
+.nav-item { cursor: pointer; }
+.text-button { display: inline-block; }
+
+/* El username nunca desplaza ni encoge el avatar. */
+.user-mini { min-width: 0; }
+.user-mini .avatar { flex: 0 0 38px; }
+.user-mini > div:last-child { flex: 1; min-width: 0; overflow: hidden; }
+.user-mini strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

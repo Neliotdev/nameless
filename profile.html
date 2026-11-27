@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>Nameless — Mi perfil</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/navigation.css">
+</head>
+<body data-page="profile">
+  <div class="app">
+    <!-- Barra lateral: se dibuja desde js/layout.js -->
+    <aside class="sidebar" data-component="sidebar"></aside>
+
+    <main class="main-content">
+      <!-- Barra superior: se dibuja desde js/layout.js -->
+      <header class="topbar" data-component="topbar"></header>
+
+      <div class="page-container">
+        <section class="page active" id="page-profile">
+          <div class="page-title-row">
+            <div>
+              <h1>Mi perfil</h1>
+            </div>
+          </div>
+          <div class="profile-account-card">
+            <div class="profile-account-top">
+              <div class="profile-avatar" id="accountAvatar">N</div>
+              <div class="profile-account-identity">
+                <h2 id="accountTitle">Mi cuenta</h2>
+                <p id="accountEmail">Cargando cuenta...</p>
+              </div>
+            </div>
+            <form class="profile-username-form" id="usernameForm" novalidate>
+              <label for="usernameInput">Nombre de usuario</label>
+              <div class="profile-username-row">
+                <input id="usernameInput" type="text" autocomplete="username" maxlength="20" placeholder="Tu username">
+                <button class="secondary-button" id="usernameSave" type="submit" disabled>Guardar</button>
+              </div>
+              <p class="profile-username-hint" id="usernameFeedback" role="status" aria-live="polite">De 3 a 20 caracteres: letras, números, puntos, guiones y guiones bajos.</p>
+            </form>
+            <div class="profile-account-details">
+              <div><span>Estado</span><strong id="accountStatus">Conectado</strong></div>
+              <div><span>Proveedor</span><strong id="accountProvider">Correo electrónico</strong></div>
+            </div>
+            <button class="secondary-button" id="profileSignOut" type="button">Cerrar sesión</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Asistente para añadir juegos y pantalla de acceso: js/layout.js -->
+  <div class="modal-backdrop" id="addModal" data-component="add-modal"></div>
+  <section class="auth-screen" id="authScreen" aria-label="Acceso a Nameless" data-component="auth-screen"></section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
