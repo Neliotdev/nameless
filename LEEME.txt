@@ -3,7 +3,7 @@ NAMELESS — PRIMERA ETAPA DE PERFILES: CUENTAS
 Archivos incluidos:
 - app.js: misma lógica del catálogo; solo se completa la URL de Supabase que estaba como marcador.
 - index.html: incorpora la pantalla de acceso y el panel básico de cuenta.
-- auth.js: registro, inicio/cierre de sesión y recuperación de contraseña con Supabase Auth.
+- auth.js: registro, inicio/cierre de sesión, recuperación de contraseña e inicio con Discord mediante Supabase Auth.
 - auth.css: estilos aislados para acceso y cuenta.
 
 INSTALACIÓN
@@ -13,9 +13,16 @@ INSTALACIÓN
 4. Subí los cuatro archivos a GitHub Pages.
 
 SUPABASE
-1. En Authentication > Sign In / Providers, habilitá Email.
-2. En Authentication > URL Configuration, configurá Site URL y agregá a Redirect URLs la dirección de tu GitHub Pages. Para pruebas locales, agregá también http://localhost:5500/** (o el puerto que uses).
-3. Si está activada la confirmación de correo, el usuario deberá confirmar su email antes de entrar.
+1. En Authentication > Sign In / Providers, Email puede seguir habilitado para quienes quieran registrarse con correo.
+2. En el proveedor Discord, pegá el Client ID y Client Secret de tu aplicación de Discord y activalo.
+3. En Authentication > URL Configuration, configurá Site URL como https://neliotdev.github.io/nameless/ y agregá https://neliotdev.github.io/nameless/** a Redirect URLs.
+4. En Discord Developer Portal > OAuth2, agregá como Redirect URI la Callback URL que muestra Supabase para Discord (normalmente https://acttrendpzwvpkmesmcg.supabase.co/auth/v1/callback).
+5. El Client Secret de Discord se guarda solamente en Supabase; nunca en estos archivos ni en GitHub.
+
+INICIO CON DISCORD
+- La pantalla de acceso ahora incluye el botón “Continuar con Discord”.
+- El flujo usa Supabase OAuth; Discord devuelve al usuario a la URL de GitHub Pages configurada.
+- No se probó el flujo contra una cuenta real desde este entorno.
 
 IMPORTANTE
 - Esta etapa agrega autenticación real, pero todavía NO sincroniza la biblioteca entre dispositivos ni crea perfiles públicos.

@@ -18,6 +18,7 @@
   const loginTab = document.getElementById("loginTab");
   const signupTab = document.getElementById("signupTab");
   const forgotButton = document.getElementById("forgotPassword");
+  const discordButton = document.getElementById("discordLogin");
   let mode = "login";
   let client = null;
 
@@ -42,6 +43,7 @@
     confirmWrap.hidden = !signup && !recovery;
     confirmInput.required = signup || recovery;
     forgotButton.hidden = signup || recovery;
+    discordButton.hidden = recovery;
     passwordInput.autocomplete = signup || recovery ? "new-password" : "current-password";
     message("");
   }
@@ -121,6 +123,25 @@
     }
   }
 
+  async function signInWithDiscord() {
+    if (!client) return;
+    discordButton.disabled = true;
+    message("Conectando con Discord...");
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "discord",
+        options: {
+          redirectTo: `${window.location.origin}${window.location.pathname}`,
+          scopes: "identify email"
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
+      message(error?.message || "No se pudo iniciar sesión con Discord.", "error");
+      discordButton.disabled = false;
+    }
+  }
+
   async function resetPassword() {
     if (!client) return;
     const email = emailInput.value.trim();
@@ -168,6 +189,7 @@
     loginTab.addEventListener("click", () => setMode("login"));
     signupTab.addEventListener("click", () => setMode("signup"));
     forgotButton.addEventListener("click", resetPassword);
+    discordButton.addEventListener("click", signInWithDiscord);
     document.getElementById("profileSignOut").addEventListener("click", signOut);
 
     client.auth.onAuthStateChange((event, session) => {
