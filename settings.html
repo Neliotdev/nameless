@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>Nameless — Configuración</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/navigation.css">
+</head>
+<body data-page="settings">
+  <div class="app">
+    <!-- Barra lateral: se dibuja desde js/layout.js -->
+    <aside class="sidebar" data-component="sidebar"></aside>
+
+    <main class="main-content">
+      <!-- Barra superior: se dibuja desde js/layout.js -->
+      <header class="topbar" data-component="topbar"></header>
+
+      <div class="page-container">
+        <section class="page active" id="page-settings">
+          <div class="page-title-row">
+            <div>
+              <h1>Configuración</h1>
+
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>Apariencia</h3>
+
+            <div class="theme-options">
+              <button class="theme-choice selected" data-theme="blue"><i class="theme-dot blue-dot"></i> Azul</button>
+              <button class="theme-choice" data-theme="purple"><i class="theme-dot purple-dot"></i> Violeta</button>
+              <button class="theme-choice" data-theme="green"><i class="theme-dot green-dot"></i> Verde</button>
+              <button class="theme-choice" data-theme="orange"><i class="theme-dot orange-dot"></i> Naranja</button>
+              <button class="theme-choice" data-theme="red"><i class="theme-dot red-dot"></i> Rojo</button>
+              <button class="theme-choice" data-theme="mono"><i class="theme-dot mono-dot"></i> Gris</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Asistente para añadir juegos y pantalla de acceso: js/layout.js -->
+  <div class="modal-backdrop" id="addModal" data-component="add-modal"></div>
+  <section class="auth-screen" id="authScreen" aria-label="Acceso a Nameless" data-component="auth-screen"></section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
