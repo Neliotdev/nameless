@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>Nameless — Inicio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/navigation.css">
+</head>
+<body data-page="home">
+  <script>document.body.dataset.page = new URLSearchParams(location.search).get("page") || "home";</script>
+  <div class="app">
+    <!-- Barra lateral: se dibuja desde js/layout.js -->
+    <aside class="sidebar" data-component="sidebar"></aside>
+
+    <main class="main-content">
+      <div class="ambient-background" id="ambientBackground" aria-hidden="true"></div>
+      <!-- Barra superior: se dibuja desde js/layout.js -->
+      <header class="topbar" data-component="topbar"></header>
+
+      <div class="page-container">
+        <section class="page active" id="page-home">
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h2>Actividad reciente</h2>
+              </div>
+            </div>
+            <div class="activity-list" id="activityList">
+              <div class="activity-item">
+                <div class="activity-symbol completed">✓</div>
+                <div>
+                  <p>Sin actividad.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h2>Estadísticas</h2>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>
+                <strong id="statLibrary">0</strong>
+                <span>En biblioteca</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
+                <strong id="statCompleted">0</strong>
+                <span>Completados</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v7M8 21h8"/></svg></span>
+                <strong id="statPlatinum">0</strong>
+                <span>Platinados</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.2 4.2 0 0 1 12 6.4a4.2 4.2 0 0 1 8.8 2.3Z"/></svg></span>
+                <strong id="statWishlist">0</strong>
+                <span>Deseados</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h2>Mi biblioteca</h2>
+              </div>
+              <a class="text-button" href="?page=library" data-route="library">Ver biblioteca →</a>
+            </div>
+            <div class="game-grid compact-grid" id="homeLibrary"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h2>Deseados</h2>
+              </div>
+              <a class="text-button" href="?page=library&view=wishlist" data-route="library" data-library-view="wishlist">Ver deseados →</a>
+            </div>
+            <div class="game-grid compact-grid" id="homeWishlist"></div>
+          </section>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Asistente para añadir juegos y pantalla de acceso: js/layout.js -->
+  <div class="modal-backdrop" id="addModal" data-component="add-modal"></div>
+  <section class="auth-screen" id="authScreen" aria-label="Acceso a Nameless" data-component="auth-screen"></section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>
