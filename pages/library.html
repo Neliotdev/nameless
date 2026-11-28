@@ -1,0 +1,25 @@
+<section class="page active" id="page-library">
+  <div class="page-title-banner">
+    <div><span class="page-kicker">TU COLECCIÓN</span><h1>Biblioteca</h1><p>Tu colección y los juegos que querés sumar.</p></div>
+    <button class="add-button" id="libraryAdd">＋ Añadir juego</button>
+  </div>
+  <div class="library-tabs" role="tablist" aria-label="Listas">
+    <button class="library-tab active" type="button" data-library-view="library" role="tab" aria-selected="true"><span class="tab-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span> Biblioteca <span class="tab-count" id="libraryTabCount">0</span></button>
+    <button class="library-tab" type="button" data-library-view="wishlist" role="tab" aria-selected="false"><span class="tab-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.2 4.2 0 0 1 12 6.4a4.2 4.2 0 0 1 8.8 2.3Z"/></svg></span> Deseados <span class="tab-count" id="wishlistTabCount">0</span></button>
+  </div>
+  <section class="library-panel active" id="libraryPanel" data-library-panel="library">
+    <div class="toolbar">
+      <input id="librarySearch" placeholder="Buscar en tu biblioteca..." type="search" aria-label="Buscar en biblioteca"/>
+      <select id="libraryFilter" aria-label="Filtrar por progreso"><option value="all">Todos los estados</option><option value="not_started">No iniciado</option><option value="playing">En progreso</option><option value="completed">Completado</option></select>
+      <select id="librarySort" aria-label="Ordenar biblioteca"><option value="manual">Orden personalizado</option><option value="rating">Mejor calificación</option><option value="name">Nombre A-Z</option></select>
+    </div>
+    <div class="game-grid" id="libraryGrid"></div>
+  </section>
+  <section class="library-panel" id="wishlistPanel" data-library-panel="wishlist" hidden>
+    <div class="toolbar">
+      <input id="wishlistSearch" placeholder="Buscar en tus deseados..." type="search" aria-label="Buscar en deseados"/>
+      <select id="wishlistSort" aria-label="Ordenar deseados"><option value="manual">Orden personalizado</option><option value="name">Nombre A-Z</option></select>
+    </div>
+    <div class="game-grid" id="wishlistGrid"></div>
+  </section>
+</section>
