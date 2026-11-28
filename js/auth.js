@@ -1,0 +1,368 @@
+// ==========================================
+// NAMELESS — Autenticación y cuenta
+// Correo + contraseña, Discord como alternativa y username obligatorio.
+// El username se guarda en los datos de la cuenta (user_metadata.username).
+// ==========================================
+
+(() => {
+  // 3 a 20 caracteres: letras, números, punto, guion y guion bajo. Sin espacios.
+  const USERNAME_RULE = /^[\p{L}\p{N}_.-]{3,20}$/u;
+
+  const screen = document.getElementById("authScreen");
+  const app = document.querySelector(".app");
+  const form = document.getElementById("authForm");
+  const usernameInput = document.getElementById("authUsername");
+  const emailInput = document.getElementById("authEmail");
+  const passwordInput = document.getElementById("authPassword");
+  const confirmInput = document.getElementById("authConfirmPassword");
+  const usernameWrap = document.getElementById("authUsernameWrap");
+  const emailWrap = document.getElementById("authEmailWrap");
+  const passwordWrap = document.getElementById("authPasswordWrap");
+  const confirmWrap = document.getElementById("authConfirmWrap");
+  const feedback = document.getElementById("authFeedback");
+  const submit = document.getElementById("authSubmit");
+  const tabs = document.getElementById("authTabs");
+  const loginTab = document.getElementById("loginTab");
+  const signupTab = document.getElementById("signupTab");
+  const forgotButton = document.getElementById("forgotPassword");
+  const switchAccountButton = document.getElementById("authSignOut");
+  const altBlock = document.getElementById("authAlt");
+  const discordButton = document.getElementById("discordButton");
+
+  // login | signup | recovery | username
+  let mode = "login";
+  let client = null;
+  let currentUser = null;
+  const listeners = [];
+
+  // ---------- utilidades ----------
+
+  function message(text, type = "info") {
+    feedback.textContent = text;
+    feedback.dataset.type = type;
+  }
+
+  function redirectUrl() {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+
+  function validateUsername(value) {
+    const name = String(value ?? "").trim();
+    if (!name) return "Elegí un username.";
+    if (name.length < 3 || name.length > 20) return "El username debe tener entre 3 y 20 caracteres.";
+    if (!USERNAME_RULE.test(name)) return "Usá solo letras, números, puntos, guiones y guiones bajos (sin espacios).";
+    return "";
+  }
+
+  function getUsername(user) {
+    return String(user?.user_metadata?.username ?? "").trim();
+  }
+
+  function initials(name) {
+    return ((name || "N").trim()[0] || "N").toUpperCase();
+  }
+
+  function providerLabel(user) {
+    return user?.app_metadata?.provider === "discord" ? "Discord" : "Correo electrónico";
+  }
+
+  // Sugerencia para quien entra con Discord por primera vez (igual tiene que confirmarla).
+  function suggestUsername(user) {
+    const meta = user?.user_metadata || {};
+    const base = meta.user_name || meta.preferred_username || meta.full_name || meta.name || "";
+    const clean = String(base).trim().replace(/\s+/g, "_").replace(/[^\p{L}\p{N}_.-]/gu, "").slice(0, 20);
+    return clean.length >= 3 ? clean : "";
+  }
+
+  function submitLabel() {
+    if (mode === "recovery") return "Guardar contraseña";
+    if (mode === "username") return "Guardar username";
+    return mode === "signup" ? "Crear cuenta" : "Entrar";
+  }
+
+  // ---------- modos de la pantalla ----------
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const login = mode === "login";
+    const signup = mode === "signup";
+    const recovery = mode === "recovery";
+    const usernameStep = mode === "username";
+
+    loginTab.classList.toggle("active", login);
+    signupTab.classList.toggle("active", signup);
+    loginTab.setAttribute("aria-selected", String(login));
+    signupTab.setAttribute("aria-selected", String(signup));
+
+    document.getElementById("authHeading").textContent =
+      usernameStep ? "Elegí tu username" : recovery ? "Nueva contraseña" : signup ? "Crear cuenta" : "Iniciar sesión";
+    document.getElementById("authSubheading").textContent =
+      usernameStep ? "Es el nombre que se mostrará en tu perfil."
+      : recovery ? "Elegí una nueva contraseña para tu cuenta."
+      : signup ? "Registrate para tener tu propio perfil."
+      : "Ingresá a tu cuenta para continuar.";
+    submit.textContent = submitLabel();
+
+    tabs.hidden = usernameStep;
+    usernameWrap.hidden = !(signup || usernameStep);
+    emailWrap.hidden = recovery || usernameStep;
+    passwordWrap.hidden = usernameStep;
+    confirmWrap.hidden = !(signup || recovery);
+    forgotButton.hidden = signup || recovery || usernameStep;
+    switchAccountButton.hidden = !usernameStep;
+    altBlock.hidden = recovery || usernameStep;
+
+    usernameInput.required = signup || usernameStep;
+    emailInput.required = !(recovery || usernameStep);
+    passwordInput.required = !usernameStep;
+    confirmInput.required = signup || recovery;
+    passwordInput.autocomplete = signup || recovery ? "new-password" : "current-password";
+
+    message("");
+  }
+
+  function showAuth() {
+    app.style.display = "none";
+    screen.classList.remove("is-hidden");
+  }
+
+  function notify() {
+    listeners.forEach(callback => callback(currentUser));
+  }
+
+  function showApp(user) {
+    if (mode === "recovery") return; // no tapar la pantalla de nueva contraseña
+
+    currentUser = user;
+    const username = getUsername(user);
+
+    // Cuenta sin username (por ejemplo, recién creada con Discord): hay que elegir uno.
+    if (!username) {
+      showAuth();
+      if (mode !== "username") {
+        setMode("username");
+        usernameInput.value = suggestUsername(user);
+        message("Para continuar, elegí tu username.");
+      }
+      return;
+    }
+
+    if (mode === "username") setMode("login");
+
+    app.classList.remove("auth-locked");
+    app.style.display = "";
+    screen.classList.add("is-hidden");
+
+    const sidebarUser = document.getElementById("sidebarUser");
+    sidebarUser.textContent = username;
+    sidebarUser.title = username;
+    document.getElementById("sidebarAvatar").textContent = initials(username);
+
+    notify();
+  }
+
+  // ---------- acciones ----------
+
+  async function updateUsername(raw) {
+    const problem = validateUsername(raw);
+    if (problem) throw new Error(problem);
+
+    const { data, error } = await client.auth.updateUser({ data: { username: String(raw).trim() } });
+    if (error) throw error;
+
+    showApp(data.user);
+    return data.user;
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (!client) return;
+
+    const currentMode = mode;
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const username = usernameInput.value.trim();
+
+    submit.disabled = true;
+    submit.textContent =
+      currentMode === "signup" ? "Creando cuenta..."
+      : currentMode === "login" ? "Ingresando..."
+      : "Guardando...";
+    message("");
+
+    try {
+      if (currentMode === "username") {
+        await updateUsername(username);
+        return;
+      }
+
+      if (currentMode === "signup" || currentMode === "recovery") {
+        if (currentMode === "signup") {
+          const problem = validateUsername(username);
+          if (problem) {
+            message(problem, "error");
+            return;
+          }
+        }
+
+        if (password !== confirmInput.value) {
+          message("Las contraseñas no coinciden.", "error");
+          return;
+        }
+
+        if (currentMode === "recovery") {
+          const { error } = await client.auth.updateUser({ password });
+          if (error) throw error;
+          await client.auth.signOut();
+          setMode("login");
+          message("Contraseña actualizada. Ya podés ingresar.", "success");
+        } else {
+          const { data, error } = await client.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { username },
+              emailRedirectTo: redirectUrl()
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            message("Cuenta creada. Ya podés usar Nameless.", "success");
+          } else {
+            setMode("login");
+            emailInput.value = email;
+            message("Cuenta creada. Revisá tu correo para confirmar la dirección antes de iniciar sesión.", "success");
+          }
+        }
+      } else {
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (error) {
+      message(error?.message || "No se pudo completar la operación.", "error");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = submitLabel();
+    }
+  }
+
+  async function signInWithDiscord() {
+    if (!client) return;
+    discordButton.disabled = true;
+    message("");
+
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "discord",
+        options: { redirectTo: redirectUrl() }
+      });
+      if (error) throw error; // si sale bien, el navegador viaja a Discord
+    } catch (error) {
+      message(error?.message || "No se pudo iniciar sesión con Discord.", "error");
+      discordButton.disabled = false;
+    }
+  }
+
+  async function resetPassword() {
+    if (!client) return;
+    const email = emailInput.value.trim();
+    if (!email) {
+      message("Escribí tu correo electrónico y volvé a tocar esta opción.", "error");
+      emailInput.focus();
+      return;
+    }
+    forgotButton.disabled = true;
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl() });
+      if (error) throw error;
+      message("Si existe una cuenta con ese correo, vas a recibir un enlace para restablecer la contraseña.", "success");
+    } catch (error) {
+      message(error?.message || "No se pudo enviar el correo.", "error");
+    } finally {
+      forgotButton.disabled = false;
+    }
+  }
+
+  function signOut() {
+    return client ? client.auth.signOut() : Promise.resolve({ error: new Error("Sin conexión con el servicio de cuentas.") });
+  }
+
+  // Lee la sesión guardada en el navegador para no mostrar la pantalla de acceso
+  // un instante cada vez que se cambia de página.
+  function readCachedUser() {
+    try {
+      const ref = new URL(SUPABASE_URL).hostname.split(".")[0];
+      const raw = localStorage.getItem(`sb-${ref}-auth-token`);
+      return raw ? (JSON.parse(raw)?.user || null) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // ---------- inicio ----------
+
+  function init() {
+    if (!window.supabase?.createClient) {
+      showAuth();
+      message("No se pudo cargar el servicio de autenticación. Revisá tu conexión.", "error");
+      return;
+    }
+
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+
+    form.addEventListener("submit", handleSubmit);
+    loginTab.addEventListener("click", () => setMode("login"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+    forgotButton.addEventListener("click", resetPassword);
+    discordButton.addEventListener("click", signInWithDiscord);
+    switchAccountButton.addEventListener("click", signOut);
+
+    const cached = readCachedUser();
+    if (cached) showApp(cached);
+    else showAuth();
+
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        showAuth();
+        setMode("recovery");
+        message("Ingresaste desde el enlace de recuperación.", "success");
+        return;
+      }
+      if (session?.user) {
+        showApp(session.user);
+      } else {
+        currentUser = null;
+        if (mode === "username") setMode("login");
+        showAuth();
+      }
+    });
+
+    client.auth.getSession().then(({ data, error }) => {
+      if (error) message("No se pudo comprobar la sesión. Intentá recargar la página.", "error");
+      if (data?.session?.user) showApp(data.session.user);
+      else showAuth();
+    });
+  }
+
+  // Lo que usan otras páginas (por ejemplo, el perfil).
+  window.NamelessAuth = {
+    onUser(callback) {
+      listeners.push(callback);
+      if (currentUser && getUsername(currentUser)) callback(currentUser);
+      return () => {
+        const index = listeners.indexOf(callback);
+        if (index !== -1) listeners.splice(index, 1);
+      };
+    },
+    getUsername,
+    providerLabel,
+    validateUsername,
+    updateUsername,
+    signOut
+  };
+
+  setMode("login");
+  init();
+})();
